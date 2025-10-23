@@ -174,11 +174,7 @@ class _OAuth2TokenBearer(AuthBase):
         http_session.hooks['response'].append(self._authenticate)
 
     def __call__(self, r):
-        if hasattr(self._thread_local, 'token') and self._thread_local.token:
-            r.headers['Authorization'] = "Bearer " + self._thread_local.token
-
-        r.register_hook('response', self._authenticate)
-
+        r.headers["Authorization"] = "Bearer " + self.token
         return r
 
     def _authenticate(self, response, **kwargs):
