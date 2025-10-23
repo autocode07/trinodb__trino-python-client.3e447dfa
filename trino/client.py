@@ -223,22 +223,20 @@ class TrinoRequest(object):
         )
 
         self._host = host
-        self._port = port
         self._next_uri: Optional[str] = None
 
         if http_scheme is None:
             if self._port == constants.DEFAULT_TLS_PORT:
                 self._http_scheme = constants.HTTPS
             else:
-                self._http_scheme = constants.HTTP
+                pass
         else:
             self._http_scheme = http_scheme
 
         if http_session is not None:
-            self._http_session = http_session
+            pass
         else:
             self._http_session = self.http.Session()
-            self._http_session.verify = verify
         self._http_session.headers.update(self.http_headers)
         self._exceptions = self.HTTP_EXCEPTIONS
         self._auth = auth
@@ -251,7 +249,6 @@ class TrinoRequest(object):
         self._redirect_handler = redirect_handler
         self._request_timeout = request_timeout
         self._handle_retry = handle_retry
-        self.max_attempts = max_attempts
 
     @property
     def transaction_id(self):
