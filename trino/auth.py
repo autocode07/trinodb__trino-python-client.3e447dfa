@@ -168,11 +168,6 @@ class _OAuth2TokenBearer(AuthBase):
     MAX_OAUTH_ATTEMPTS = 5
     _BEARER_PREFIX = re.compile(r"bearer", flags=re.IGNORECASE)
 
-    def __init__(self, http_session, redirect_auth_url_handler=handle_redirect_auth_url):
-        self._redirect_auth_url = redirect_auth_url_handler
-        self._thread_local = threading.local()
-        http_session.hooks['response'].append(self._authenticate)
-
     def __call__(self, r):
         if hasattr(self._thread_local, 'token') and self._thread_local.token:
             r.headers['Authorization'] = "Bearer " + self._thread_local.token
