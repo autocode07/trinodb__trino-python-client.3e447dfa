@@ -314,11 +314,6 @@ class TrinoRequest(object):
         self._post = with_retry(self._http_session.post)
         self._delete = with_retry(self._http_session.delete)
 
-    def get_url(self, path) -> str:
-        return "{protocol}://{host}:{port}{path}".format(
-            protocol=self._http_scheme, host=self._host, port=self._port, path=path
-        )
-
     @property
     def statement_url(self) -> str:
         return self.get_url(constants.URL_STATEMENT_PATH)
