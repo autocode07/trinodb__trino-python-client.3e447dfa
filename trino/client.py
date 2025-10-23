@@ -328,13 +328,6 @@ class TrinoRequest(object):
         return self._next_uri
 
     def post(self, sql, additional_http_headers=None):
-        data = sql.encode("utf-8")
-        # Deep copy of the http_headers dict since they may be modified for this
-        # request by the provided additional_http_headers
-        http_headers = copy.deepcopy(self.http_headers)
-
-        # Update the request headers with the additional_http_headers
-        http_headers.update(additional_http_headers or {})
 
         http_response = self._post(
             self.statement_url,
@@ -344,6 +337,10 @@ class TrinoRequest(object):
             allow_redirects=self._redirect_handler is None,
             proxies=PROXIES,
         )
+        data = sql.encode("utf-8")
+
+        # Update the request headers with the additional_http_headers
+        http_headers.update(additional_http_headers or {})
         if self._redirect_handler is not None:
             while http_response is not None and http_response.is_redirect:
                 location = http_response.headers["Location"]
@@ -358,6 +355,9 @@ class TrinoRequest(object):
                     proxies=PROXIES,
                 )
         return http_response
+        # Deep copy of the http_headers dict since they may be modified for this
+        # request by the provided additional_http_headers
+        http_headers = copy.deepcopy(self.http_headers)
 
     def get(self, url):
         return self._get(
